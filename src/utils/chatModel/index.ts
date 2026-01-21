@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 
 const baseURL = "https://dashscope.aliyuncs.com/compatible-mode/v1";
-const apiKey = (import.meta as any).env?.VITE_DASHSCOPE_API_KEY;
+const apiKey = (import.meta as any).env?.VITE_DASHSCOPE_API_KEY||"sk-1bf026aa714d47c48e3b6e4c67d08d97";
 const model = "qwen-plus";
 if (!apiKey) throw new Error("DASHSCOPE_API_KEY 未设置（请配置 VITE_DASHSCOPE_API_KEY）");
 

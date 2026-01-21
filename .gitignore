@@ -1,2 +1,6 @@
 node_modules/
 .venv/
+.env
+.env.*
+config
+config.*
