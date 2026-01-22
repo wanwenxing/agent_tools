@@ -1,0 +1,10 @@
+{
+  "python.defaultInterpreterPath": "/Users/admin/Documents/work/RPA/拷贝/agent-tools/.venv312/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "code-runner.runInTerminal": true,
+  "code-runner.executorMap": {
+    "python": "/Users/admin/Documents/work/RPA/拷贝/agent-tools/.venv312/bin/python -u"
+  }
+}

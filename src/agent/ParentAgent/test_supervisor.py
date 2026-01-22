@@ -1,5 +1,8 @@
-import sys
+import sys, os
 from pathlib import Path
+_venv_py = "/Users/admin/Documents/work/RPA/拷贝/agent-tools/.venv312/bin/python"
+if sys.executable != _venv_py and os.path.exists(_venv_py):
+    os.execv(_venv_py, [_venv_py] + sys.argv)
 
 def main():
     root = Path(__file__).resolve().parents[3]

@@ -1,6 +1,5 @@
 node_modules/
-.venv/
+.venv312/
 .env
 .env.*
 config
-config.*
