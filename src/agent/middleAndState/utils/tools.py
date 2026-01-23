@@ -1,9 +1,11 @@
 
 
 
+from typing import Literal
 from langchain.tools import tool, ToolRuntime
 from langchain.messages import ToolMessage
 from langgraph.types import Command
+from .state import SupportState
 
 @tool
 def record_warranty_status(

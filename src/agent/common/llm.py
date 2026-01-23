@@ -1,7 +1,6 @@
 import os
 from typing import Optional, Tuple
 from langchain_openai import ChatOpenAI
-from .bootstrap import ensure_global_tracing
 
 _CACHED_INSTANCE: Optional[ChatOpenAI] = None
 _CACHED_CONFIG: Optional[Tuple[Optional[str], Optional[str], str, float]] = None
@@ -15,7 +14,8 @@ class LLMProvider:
 
     def build(self) -> ChatOpenAI:
         global _CACHED_INSTANCE, _CACHED_CONFIG
-        ensure_global_tracing()
+        if not isinstance(self.api_key, str) or not self.api_key:
+            raise ValueError("OPENAI_API_KEY 未设置或类型不正确，请在 .env 中配置为字符串，例如 OPENAI_API_KEY=sk-...")
         cfg = (self.api_key, self.base_url, self.model, float(self.temperature))
         if _CACHED_INSTANCE is not None and _CACHED_CONFIG == cfg:
             return _CACHED_INSTANCE
